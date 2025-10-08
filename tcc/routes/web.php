@@ -22,7 +22,8 @@ Route::resource('avaliacoes', AvaliacaoController::class);
 Route::resource('tipo-riscos', TipoRiscoController::class);
 
 // Tabela 5: respostas_avaliacao
-Route::resource('respostas-avaliacao', RespostaAvaliacaoController::class);
+Route::resource('respostas-avaliacao', RespostaAvaliacaoController::class)
+     ->parameters(['respostas-avaliacao' => 'resposta']);
 
 // Tabela 6: criterios
 Route::resource('criterios', CriterioController::class);

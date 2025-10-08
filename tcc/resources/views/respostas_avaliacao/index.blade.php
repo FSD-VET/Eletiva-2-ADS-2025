@@ -47,11 +47,11 @@
                     <div class="d-flex justify-content-end align-items-center">
                         <a href="{{ route('respostas-avaliacao.show', $r->id) }}" class="btn btn-info btn-sm me-2">Ver</a>
                         <a href="{{ route('respostas-avaliacao.edit', $r->id) }}" class="btn btn-primary btn-sm me-2">Editar</a>
-                        <form action="{{ route('respostas-avaliacao.destroy', $resposta->id) }}" method="POST" class="d-inline">
+                        <form action="{{ route('respostas-avaliacao.destroy',  $r->id) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger btn-sm"
-                        onclick="return confirm('Tem certeza que deseja excluir a resposta #{{ $resposta->id }}?');">
+                        onclick="return confirm('Tem certeza que deseja excluir a resposta #{{ $r->id }}?');">
                          Excluir
                         </button>
                         </form>

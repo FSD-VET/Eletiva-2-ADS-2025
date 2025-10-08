@@ -25,7 +25,16 @@ class AvaliacaoController extends Controller
         Avaliacao::create($request->all());
         return redirect()->route('avaliacoes.index')->with('success', 'Avaliação registrada!');
     }
-    public function show($id) { $avaliacao->load(['classificacao', 'evento', 'planosMitigacao', 'respostasAvaliacao']); return view('avaliacoes.show', compact('avaliacao')); }
+    public function show($id) { 
+    // 1. Busca a avaliação pelo ID. Se não encontrar, lança um erro 404.
+    $avaliacao = \App\Models\Avaliacao::findOrFail($id); // Substitua 'App\Models\Avaliacao' pelo caminho real do seu modelo
+
+    // 2. Carrega os relacionamentos na variável $avaliacao
+    $avaliacao->load(['classificacao', 'evento', 'planosMitigacao', 'respostasAvaliacao']); 
+    
+    // 3. Retorna a view, passando a variável $avaliacao
+    return view('avaliacoes.show', compact('avaliacao')); 
+    }
     public function edit($id) {
         $avaliacao = Avaliacao::findOrFail($id);
         $classificacoes = Classificacao::all();
