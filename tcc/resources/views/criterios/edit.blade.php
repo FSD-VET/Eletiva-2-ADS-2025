@@ -26,12 +26,6 @@
                 <textarea name="descricao" id="descricao" class="form-control" required>{{ old('descricao', $criterio->descricao) }}</textarea>
             </div>
 
-            {{-- PESO --}}
-            <div class="mb-3">
-                <label for="peso" class="form-label">Peso (0.00 a 999.99):</label>
-                <input type="number" step="0.01" name="peso" id="peso" value="{{ old('peso', $criterio->peso) }}" class="form-control" required>
-            </div>
-
             {{-- TIPO DE RISCO --}}
             <div class="mb-3">
                 <label for="tipo_riscos_id" class="form-label">Tipo de Risco:</label>

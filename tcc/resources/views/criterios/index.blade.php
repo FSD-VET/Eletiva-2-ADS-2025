@@ -25,7 +25,6 @@
         <tr>
             <th>ID</th>
             <th>Descrição</th>
-            <th>Peso</th>
             <th>Tipo Risco</th>
             <th class="text-center">Ações</th>
         </tr>
@@ -35,7 +34,6 @@
             <tr>
                 <td>{{ $c->id }}</td>
                 <td>{{ Str::limit($c->descricao, 50) }}</td>
-                <td>{{ $c->peso }}</td>
                 <td>{{ $c->tipoRisco->risco }}</td>
                 <td class="text-end">
                     <div class="d-flex justify-content-end align-items-center">

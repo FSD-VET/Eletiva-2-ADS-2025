@@ -7,7 +7,6 @@
     <div class="card-body">
         <p><strong>ID:</strong> {{ $criterio->id }}</p>
         <p><strong>Descrição:</strong> {{ $criterio->descricao }}</p>
-        <p><strong>Peso:</strong> {{ $criterio->peso }}</p>
         <p><strong>Tipo de Risco:</strong> {{ $criterio->tipoRisco->risco }}</p>
         <p><strong>Resposta Base:</strong> #{{ $criterio->respostaAvaliacao->id }} (Valor: {{ $criterio->respostaAvaliacao->valor_atribuido }})</p>
     </div>

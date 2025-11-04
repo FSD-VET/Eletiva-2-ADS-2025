@@ -18,14 +18,18 @@ class CriterioController extends Controller
     public function store(Request $request) {
         $request->validate([
             'descricao' => 'required|string',
-            'peso' => 'required|numeric|between:0,999.99', // DECIMAL(5,2)
             'tipo_riscos_id' => 'required|exists:tipo_riscos,id',
             'respostas_avaliacao_id' => 'required|exists:respostas_avaliacao,id',
         ]);
+        //$data = $request->only(['descricao', 'tipo_riscos_id', 'respostas_avaliacao_id']);
         Criterio::create($request->all());
         return redirect()->route('criterios.index')->with('success', 'Critério criado!');
     }
-    public function show($id) { $criterio->load(['tipoRisco', 'respostaAvaliacao']); return view('criterios.show', compact('criterio')); }
+    public function show($id) { 
+        $criterio = Criterio::findOrFail($id);
+        $criterio->load(['tipoRisco', 'respostaAvaliacao']);
+        return view('criterios.show', compact('criterio')); }
+
     public function edit($id) {
         $criterio = Criterio::findOrFail($id);
         $tipoRiscos = TipoRisco::all();
@@ -35,7 +39,6 @@ class CriterioController extends Controller
     public function update(Request $request, Criterio $criterio) {
         $request->validate([
             'descricao' => 'required|string',
-            'peso' => 'required|numeric|between:0,999.99',
             'tipo_riscos_id' => 'required|exists:tipo_riscos,id',
             'respostas_avaliacao_id' => 'required|exists:respostas_avaliacao,id',
         ]);

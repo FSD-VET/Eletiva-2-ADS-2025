@@ -47,6 +47,14 @@
                        Critérios
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('agrupamentos.*') ? 'active fw-bold' : '' }}" 
+                       href="{{ route('agrupamentos.index') }}">
+                       Agrupamentos
+                    </a>
+                </li>
+
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('respostas-avaliacao.*') ? 'active fw-bold' : '' }}" 
                        href="{{ route('respostas-avaliacao.index') }}">

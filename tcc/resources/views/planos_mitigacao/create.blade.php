@@ -20,6 +20,11 @@
                 @csrf
 
                 <div class="mb-3">
+                    <label for="descricao" class="form-label">Descrição:</label>
+                    <textarea name="descricao" id="descricao" class="form-control" rows="4">{{ old('descricao') }}</textarea>
+                </div>
+
+                <div class="mb-3">
                     <label for="avaliacoes_id" class="form-label">Avaliação:</label>
                     <select name="avaliacoes_id" id="avaliacoes_id" class="form-select" required>
                         <option value="">-- selecione --</option>
@@ -35,11 +40,6 @@
                     <label for="data_criacao" class="form-label">Data de Criação:</label>
                     <input type="date" name="data_criacao" id="data_criacao" class="form-control"
                            value="{{ old('data_criacao') }}">
-                </div>
-
-                <div class="mb-3">
-                    <label for="descricao" class="form-label">Descrição:</label>
-                    <textarea name="descricao" id="descricao" class="form-control" rows="4">{{ old('descricao') }}</textarea>
                 </div>
 
                 <hr>

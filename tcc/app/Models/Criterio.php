@@ -12,7 +12,6 @@ class Criterio extends Model
 
     protected $fillable = [
         'descricao',
-        'peso',
         'tipo_riscos_id',       // FK
         'respostas_avaliacao_id', // FK
     ];

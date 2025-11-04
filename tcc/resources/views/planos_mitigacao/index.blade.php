@@ -25,6 +25,7 @@
         <thead class="table-dark">
             <tr>
                 <th>ID</th>
+                <th>Descrição</th>
                 <th>Avaliação (Evento)</th>
                 <th>Data Criação</th>
                 <th class="text-center">Ações</th>
@@ -34,6 +35,7 @@
             @foreach ($planos as $p)
             <tr>
                 <td>{{ $p->id }}</td>
+                <td>{{ $p->descricao }}</td>
                 <td>#{{ $p->avaliacao->id ?? 'N/A' }} — {{ $p->avaliacao->evento->nome ?? 'Evento N/A' }}</td>
                 <td>{{ $p->data_criacao ? \Carbon\Carbon::parse($p->data_criacao)->format('d/m/Y') : 'N/A' }}</td>
                 <td class="text-end">

@@ -8,10 +8,11 @@
         <div class="card-header bg-primary text-white fw-bold">Informações</div>
         <div class="card-body">
             <p><strong>ID:</strong> {{ $plano->id }}</p>
+            <p><strong>Descrição:</strong> #{{ $plano->descricao->id ?? 'N/A' }}</p>
+            
             <p><strong>Avaliação:</strong> #{{ $plano->avaliacao->id ?? 'N/A' }} — {{ $plano->avaliacao->evento->nome ?? 'Evento N/A' }}</p>
             <p><strong>Data Criação:</strong> {{ $plano->data_criacao ? \Carbon\Carbon::parse($plano->data_criacao)->format('d/m/Y') : 'N/A' }}</p>
             <hr>
-            <p><strong>Descrição:</strong></p>
             <p>{{ $plano->descricao ?? '—' }}</p>
         </div>
     </div>

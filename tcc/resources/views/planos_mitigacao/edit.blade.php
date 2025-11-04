@@ -17,6 +17,11 @@
                 @csrf @method('PUT')
 
                 <div class="mb-3">
+                    <label for="descricao" class="form-label">Descrição:</label>
+                    <textarea name="descricao" id="descricao" class="form-control" rows="4">{{ old('descricao', $planos_mitigacao->descricao) }}</textarea>
+                </div>
+
+                <div class="mb-3">
                     <label for="avaliacoes_id" class="form-label">Avaliação:</label>
                     <select name="avaliacoes_id" id="avaliacoes_id" class="form-select" required>
                         <option value="">-- selecione --</option>
@@ -34,10 +39,7 @@
                            value="{{ old('data_criacao', $planos_mitigacao->data_criacao) }}">
                 </div>
 
-                <div class="mb-3">
-                    <label for="descricao" class="form-label">Descrição:</label>
-                    <textarea name="descricao" id="descricao" class="form-control" rows="4">{{ old('descricao', $planos_mitigacao->descricao) }}</textarea>
-                </div>
+                
 
                 <hr>
                 <div class="d-flex justify-content-end">

@@ -4,6 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PrimeiraController;
 use App\Http\Controllers\Lista1Controller;
 
+use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\AuthController;
+
+use App\Http\Middleware\NivelAdmMiddleware;
+use App\Http\Middleware\NivelCliMiddleware;
+
 
 Route::get('/teste', [PrimeiraController::class, "teste"]);
 
@@ -18,6 +24,35 @@ Route::post('/exemplo_resposta', [PrimeiraController::class, "resposta"]);
 Route::get('/exercicio2', [PrimeiraController::class, "exercicio2"]);
 Route::post('/resposta_exercicio2', [PrimeiraController::class, "respExercicio2"]);
 
+
+
+Route::get('/login', [AuthController::class, "showFormLogin"])->name('login');
+Route::post('/login',[AuthController::class, 'login']);
+
+Route::get('/cadastrar', [AuthController::class, "showFormCadastro"]);
+Route::post('/cadastrar',[AuthController::class, 'cadastrarUsuario']);
+
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, "logout"]);
+
+    Route::middleware([NivelAdmMiddleware::class])->group(function () {
+        Route::resource('cliente', ClienteController::class);
+        Route::get('/inicial-adm', function() { return view('inicial-adm');});
+    });
+
+    Route::middleware([NivelCliMiddleware::class])->group(function () {
+        Route::get('/inicial-cli', function() { return view('inicial-cli');});
+    });
+
+    
+    
+});
+
+
+
+
+//Route::resource('cliente', ClienteController::class);
 
 //APARTIR DESTE PONTO ESTÁ NA LISTA1CONTROLLER
 
